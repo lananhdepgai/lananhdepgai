@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: he-thong-ban-tg
+    runtime: python
+    buildCommand: ./build.sh
+    startCommand: gunicorn config.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: RENDER
+        value: true
+      - key: SECRET_KEY
+        generateValue: true # Tự động tạo một chuỗi khóa bí mật ngẫu nhiên và bảo mật
